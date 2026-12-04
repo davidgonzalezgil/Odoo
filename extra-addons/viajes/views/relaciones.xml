@@ -35,4 +35,11 @@
             <xpath expr="//field[@name='estado']" position="after"><field name="vehiculo_id"/></xpath>
         </field>
     </record>
+
+    <!-- Acción añadida para el menú Viajeros -->
+    <record id="contact_list_action" model="ir.actions.act_window">
+        <field name="name">Viajeros</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+    </record>
 </odoo>
