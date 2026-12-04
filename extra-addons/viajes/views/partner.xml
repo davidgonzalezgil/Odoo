@@ -1,0 +1,21 @@
+<odoo>
+    <record id="partner_conductor_form_view" model="ir.ui.view">
+        <field name="name">partner.conductor</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Viajes">
+                    <group><field name="conductor"/></group>
+                    <group string="Como pasajero"><field name="viaje_ids"/></group>
+                    <group string="Como conductor"><field name="viajes_conducidos_ids"/></group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="contact_list_action" model="ir.actions.act_window">
+        <field name="name">Viajeros</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

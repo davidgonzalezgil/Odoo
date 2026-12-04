@@ -1,0 +1,72 @@
+<odoo>
+    <record id="viaje_form_view" model="ir.ui.view">
+        <field name="name">viaje.form</field>
+        <field name="model">viajes.viaje</field>
+        <field name="arch" type="xml">
+            <form string="Viaje">
+                <sheet>
+                    <group name="general">
+                        <field name="titulo"/><field name="estado"/>
+                    </group>
+                    <group name="calendario">
+                        <field name="fecha_inicio"/><field name="duracion"/><field name="plazas"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="viaje_list_view" model="ir.ui.view">
+        <field name="name">viaje.list</field>
+        <field name="model">viajes.viaje</field>
+        <field name="arch" type="xml">
+            <list><field name="titulo"/><field name="duracion"/><field name="estado"/></list>
+        </field>
+    </record>
+    <record id="viaje_search_view" model="ir.ui.view">
+        <field name="name">viaje.search</field>
+        <field name="model">viajes.viaje</field>
+        <field name="arch" type="xml">
+            <search><field name="titulo"/></search>
+        </field>
+    </record>
+    <record id="viaje_calendar_view" model="ir.ui.view">
+        <field name="name">viaje.calendar</field>
+        <field name="model">viajes.viaje</field>
+        <field name="arch" type="xml">
+            <calendar date_start="fecha_inicio" color="estado"><field name="titulo"/></calendar>
+        </field>
+    </record>
+    <record id="viaje_graph_view" model="ir.ui.view">
+        <field name="name">viaje.graph</field>
+        <field name="model">viajes.viaje</field>
+        <field name="arch" type="xml">
+            <graph type="bar"><field name="estado"/></graph>
+        </field>
+    </record>
+    <record id="viaje_pivot_view" model="ir.ui.view">
+        <field name="name">viaje.pivot</field>
+        <field name="model">viajes.viaje</field>
+        <field name="arch" type="xml">
+            <pivot><field name="fecha_inicio" type="row"/><field name="duracion" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="viaje_kanban_view" model="ir.ui.view">
+        <field name="name">viaje.kanban</field>
+        <field name="model">viajes.viaje</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="estado">
+                <field name="titulo"/><field name="fecha_inicio"/>
+                <templates><t t-name="card">
+                    <strong><field name="titulo"/></strong>
+                    <div><field name="fecha_inicio"/></div>
+                </t></templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="viaje_list_action" model="ir.actions.act_window">
+        <field name="name">Viajes</field>
+        <field name="res_model">viajes.viaje</field>
+        <field name="view_mode">list,form,calendar,graph,pivot,kanban</field>
+        <field name="search_view_id" ref="viaje_search_view"/>
+    </record>
+</odoo>

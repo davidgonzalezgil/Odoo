@@ -1,0 +1,38 @@
+<odoo>
+    <record id="vehiculo_relaciones_form" model="ir.ui.view">
+        <field name="name">vehiculo.relaciones.form</field>
+        <field name="model">viajes.vehiculo</field>
+        <field name="inherit_id" ref="vehiculo_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='marca']" position="after"><field name="propietario_id"/></xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Viajes"><field name="viaje_ids">
+                    <list><field name="titulo"/><field name="conductor_id"/></list>
+                </field></page>
+            </xpath>
+        </field>
+    </record>
+    <record id="viaje_relaciones_form" model="ir.ui.view">
+        <field name="name">viaje.relaciones.form</field>
+        <field name="model">viajes.viaje</field>
+        <field name="inherit_id" ref="viaje_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='general']" position="inside">
+                <field name="vehiculo_id"/><field name="conductor_id"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <notebook name="detalles">
+                    <page string="Pasajeros"><field name="pasajeros_ids"/></page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+    <record id="viaje_relaciones_list" model="ir.ui.view">
+        <field name="name">viaje.relaciones.list</field>
+        <field name="model">viajes.viaje</field>
+        <field name="inherit_id" ref="viaje_list_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='estado']" position="after"><field name="vehiculo_id"/></xpath>
+        </field>
+    </record>
+</odoo>
