@@ -1,0 +1,56 @@
+<odoo>
+<record id="parada_form_view" model="ir.ui.view">
+        <field name="name">parada.form</field>
+        <field name="model">viajes.parada</field>
+        <field name="arch" type="xml">
+            <form><sheet>
+                <group>
+                    <field name="viaje_id"/><field name="titulo"/><field name="fecha"/>
+                    <field name="duracion"/><field name="localizacion"/><field name="completada"/>
+                    <button name="marcar_completada" type="object" string="Cambiar completada"/>
+                </group>
+                <field name="descripcion"/>
+                <field name="mapa_embed" widget="html" readonly="True"/>
+            </sheet></form>
+        </field>
+    </record>
+    <record id="parada_list_view" model="ir.ui.view">
+        <field name="name">parada.list</field>
+        <field name="model">viajes.parada</field>
+        <field name="arch" type="xml">
+            <list><field name="titulo"/><field name="fecha"/><field name="viaje_id"/></list>
+        </field>
+    </record>
+    <record id="parada_search_view" model="ir.ui.view">
+        <field name="name">parada.search</field>
+        <field name="model">viajes.parada</field>
+        <field name="arch" type="xml">
+            <search><field name="titulo"/><field name="localizacion"/></search>
+        </field>
+    </record>
+    <record id="parada_calendar_view" model="ir.ui.view">
+        <field name="name">parada.calendar</field>
+        <field name="model">viajes.parada</field>
+        <field name="arch" type="xml">
+            <calendar date_start="fecha"><field name="titulo"/></calendar>
+        </field>
+    </record>
+    <record id="parada_list_action" model="ir.actions.act_window">
+        <field name="name">Paradas</field>
+        <field name="res_model">viajes.parada</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="search_view_id" ref="parada_search_view"/>
+    </record>
+    <record id="viaje_paradas_form" model="ir.ui.view">
+        <field name="name">viaje.paradas.form</field>
+        <field name="model">viajes.viaje</field>
+        <field name="inherit_id" ref="viaje_relaciones_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook[@name='detalles']" position="inside">
+                <page string="Paradas"><field name="paradas_ids">
+                    <list><field name="titulo"/><field name="fecha"/><field name="localizacion"/></list>
+                </field></page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
