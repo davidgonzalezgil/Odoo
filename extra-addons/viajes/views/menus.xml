@@ -6,4 +6,5 @@
     <menuitem id="configuration_menu" name="Configuración" parent="main_viajes_menu"/>
     <menuitem id="contact_menu" name="Viajeros" parent="configuration_menu" action="contact_list_action"/>
     <menuitem id="parada_menu" name="Paradas" parent="viajes_menu" action="parada_list_action"/>
+    <menuitem id="revision_menu" name="Revisiones" parent="viajes_menu" action="revision_list_action"/>
 </odoo>

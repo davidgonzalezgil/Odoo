@@ -9,8 +9,10 @@
         'views/viaje.xml',
         'views/relaciones.xml',
         'views/partner.xml',
-        'views/menus.xml'
-        ],
+        'views/parada.xml',
+        'views/revision.xml',
+        'views/menus.xml',
+    ],
     'demo': ['demo/vehiculos.xml'],
     'installable': True,
     'application': True
